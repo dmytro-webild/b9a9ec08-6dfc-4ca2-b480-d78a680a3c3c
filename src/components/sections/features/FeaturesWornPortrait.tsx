@@ -23,7 +23,7 @@ type FeaturesWornPortraitProps = {
 
 const FeaturesWornPortrait = ({
   title = "One big idea.",
-  description = "Two or three lines that explain it.",
+  description = "Three tools that turn stuck into sorted.",
   imageSrc,
   imageAlt = "App render",
   videoSrc,
