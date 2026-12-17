@@ -25,8 +25,8 @@ const FooterFillTitle = ({
         <div>
           <div className="flex items-center gap-2 mb-3">
             <img
-              src="/easyed-logo.png"
-              alt="Easy Ed logo"
+              src="https://img.b2bpic.net/free-photo/calculator-front-side-with-white-background_187299-39741.jpg"
+              alt="Calculator Front Side With White Background"
               className="size-8 rounded-lg object-contain"
             />
             <span className="font-heading text-2xl font-bold tracking-tight">{title}</span>
