@@ -8,7 +8,7 @@ import PricingProductBuy from "@/components/sections/pricing/PricingProductBuy";
 import LoaderMarkOrbit from "@/components/loaders/LoaderMarkOrbit";
 import HeadphoneStage from "@/components/kit/HeadphoneStage";
 
-const MASCOT_MODEL_URL = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/models/65875cab-ebc7-4ef4-98ab-091ab5cf066b.glb";
+const MASCOT_MODEL_URL = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/models/6fc1d27e-80b5-4f13-b3cc-068eeec4d34a.glb";
 
 const RENDER_APP_PHONE = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797533723992-mb0aifxm.png";
 const RENDER_STUCK_11PM = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797533723993-ib294kzc.png";

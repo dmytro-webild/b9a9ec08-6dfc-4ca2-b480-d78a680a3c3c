@@ -100,6 +100,41 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
 
     const scene = new THREE.Scene();
     scene.environment = studioLight(renderer);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    scene.add(ambientLight);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    dirLight.position.set(5, 12, 8);
+    scene.add(dirLight);
+
+    const createYellowGlowTexture = () => {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d")!;
+      const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+      g.addColorStop(0, "rgba(255, 210, 31, 0.85)");
+      g.addColorStop(0.35, "rgba(255, 210, 31, 0.45)");
+      g.addColorStop(0.65, "rgba(255, 210, 31, 0.12)");
+      g.addColorStop(1, "rgba(255, 210, 31, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    };
+
+    const yellowGlowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({
+        map: createYellowGlowTexture(),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    );
+    yellowGlowMesh.frustumCulled = false;
+    scene.add(yellowGlowMesh);
+
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
     camera.position.set(0, 0, DISTANCE);
     const shade = new THREE.WebGLRenderTarget(1, 1);
@@ -194,9 +229,6 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
       const home = keys[0].v;
       air = home[2] * 0.025;
       ground = home[1] + home[2] * footOf(home) + air;
-      keys.slice(1).forEach(({ v }) => {
-        v[1] = ground - air - v[2] * footOf(v);
-      });
       const slope = (k: number, n: number) => (keys[k + 1].v[n] - keys[k].v[n]) / Math.max(1, keys[k + 1].at - keys[k].at);
       const speed = (k: number, n: number) => {
         if (n === 1 || keys.length < 2) return 0;
@@ -244,10 +276,16 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
         const moves = !calm && !pose.still;
         const slide = moves ? (view.left + view.width / 2 - vw / 2) / vw : 0;
         const rise = moves ? (view.top + view.height / 2 - vh / 2) / vh : 0;
-        const turn = pose.color ? 0 : 360 * ease(headphoneState.spin);
+        const cardTurn = calm ? 0 : (time * 30) % 360;
         root.scale.setScalar((px / built.size.y) * unit);
         root.position.set((x - w / 2) * unit, (h / 2 - y) * unit, 0);
-        root.rotation.set(((pose.rx ?? 0) + rise * 10 + pointer.y * 2) * DEG, ((pose.ry ?? 0) + slide * 46 + rise * 22 + pointer.x * 4 + (calm ? 0 : Math.sin(time * 0.5) * 1.6) - turn) * DEG, (pose.rz ?? 0) * DEG);
+        root.rotation.set(((pose.rx ?? 0) + rise * 10 + pointer.y * 2) * DEG, ((pose.ry ?? 0) + cardTurn + slide * 46 + rise * 22 + pointer.x * 4) * DEG, (pose.rz ?? 0) * DEG);
+
+        const glowSize = (px / (built.size.y || 1)) * unit * 2.8;
+        yellowGlowMesh.scale.set(glowSize, glowSize, 1);
+        yellowGlowMesh.position.set(root.position.x, root.position.y - (px / (built.size.y || 1)) * unit * 0.42, -0.4);
+        yellowGlowMesh.visible = true;
+
         scene.environmentIntensity = pose.light ?? POSE.light;
         built.tint(colorsOf(pose.color));
         camera.aspect = w / h;
@@ -304,13 +342,16 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
       root.scale.setScalar((v[2] / model.size.y) * unit * lerp(0.06, 1, grow));
       root.position.set((v[0] - vw / 2) * unit, (vh / 2 - v[1] + Math.sin(time * 0.9) * 5 * sway + (1 - arrive) * v[2] * 0.12) * unit, 0);
       root.rotation.set((v[3] + pointer.y * 4 * sway + (1 - arrive) * 35 + Math.cos(time * 0.5) * 1.2 * sway) * DEG, (v[4] + pointer.x * 7 * sway - (1 - arrive) * 360 + Math.sin(time * 0.4) * 2.4 * sway) * DEG, v[5] * DEG);
+
+      const glowScale = (v[2] / (model.size.y || 1)) * unit * 2.8;
+      yellowGlowMesh.scale.set(glowScale, glowScale, 1);
+      yellowGlowMesh.position.set(root.position.x, root.position.y - (v[2] / (model.size.y || 1)) * unit * 0.42, -0.4);
+      yellowGlowMesh.visible = opacity > 0.01;
+
       scene.environmentIntensity = v[7] * clamp01(intro * 5);
       model.tint(v.slice(COLORS));
       root.updateMatrix();
       const floor = ground - left;
-      const sunk = vh / 2 - (root.position.y + lowest(root.matrix.elements)) / unit - (floor - air);
-      const soft = Math.max(0, 24 - Math.abs(sunk)) / 24;
-      root.position.y += (Math.max(0, sunk) + soft * soft * 6) * unit;
       const cast = 0.85 * arrive * clamp01(1 - window.scrollY / (vh * 0.6));
       if (cast > 0.01) {
         scene.overrideMaterial = flat;
