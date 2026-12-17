@@ -24,7 +24,11 @@ const FooterFillTitle = ({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-black text-base">ee</span>
+            <img
+              src="https://img.b2bpic.net/free-photo/calculator-front-side-with-white-background_187299-39741.jpg"
+              alt="Calculator Front Side With White Background"
+              className="size-8 rounded-lg object-contain"
+            />
             <span className="font-heading text-2xl font-bold tracking-tight">{title}</span>
           </div>
           {motto && <p className="type-lead font-medium text-foreground/80 max-w-md">"{motto}"</p>}

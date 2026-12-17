@@ -48,10 +48,15 @@ const PricingProductBuy = ({
       <div className="mx-auto w-[var(--container)]">
         <h2 className="type-section relative z-20 text-balance font-bold lg:w-3/4">{title}</h2>
         <div className="mt-8 grid items-center gap-8 overflow-hidden rounded-[var(--radius-card)] bg-card border border-border/40 p-6 text-card-foreground lg:mt-12 lg:min-h-[42rem] lg:grid-cols-2 lg:p-14 shadow-2xl">
-          <div aria-hidden="true" className="relative h-[18rem] w-full lg:h-full flex items-center justify-center">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,210,31,0.25)_0%,transparent_70%)] pointer-events-none" />
-            {model && <canvas {...headphoneCard(model)} className="absolute inset-0 size-full" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60 lg:hidden" />
+          <div aria-hidden="true" className="relative h-[18rem] w-full lg:h-full flex items-center justify-center overflow-hidden rounded-[var(--radius-card)]">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,210,31,0.25)_0%,transparent_70%)] pointer-events-none z-0" />
+            <img
+              src="https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797533723992-mb0aifxm.png"
+              alt="Easy Ed preview"
+              className="relative z-0 max-h-[85%] max-w-[85%] object-contain opacity-90 drop-shadow-[0_0_25px_rgba(255,210,31,0.4)]"
+            />
+            {model && <canvas {...headphoneCard(model)} className="absolute inset-0 z-10 size-full" />}
+            <div className="absolute inset-0 z-0 pointer-events-none" />
           </div>
 
           <div className="relative z-20 flex flex-col items-start text-left">

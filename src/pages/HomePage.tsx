@@ -1,5 +1,6 @@
 import HeroProductTurn from "@/components/sections/hero/HeroProductTurn";
 import FeaturesModelFlight from "@/components/sections/features/FeaturesModelFlight";
+import MissionSection from "@/components/sections/MissionSection";
 import FeaturesHighlightRail from "@/components/sections/features/FeaturesHighlightRail";
 import FeaturesWornPortrait from "@/components/sections/features/FeaturesWornPortrait";
 import FeaturesSoundRing from "@/components/sections/features/FeaturesSoundRing";
@@ -94,6 +95,10 @@ export default function HomePage() {
             }
           ]}
         />
+      </div>
+
+      <div id="mission" data-webild-section="MissionSection" data-webild-section-id="MissionSection-1" data-section="features">
+        <MissionSection />
       </div>
 
       <div id="changes" data-webild-section="FeaturesHighlightRail" data-webild-section-id="FeaturesHighlightRail-1" data-section="features">
@@ -226,7 +231,8 @@ export default function HomePage() {
           model={{
             ry: -24,
             rx: 5,
-            scale: 1.2
+            scale: 1.2,
+            color: "Easy Yellow"
           }}
           items={[
             {
