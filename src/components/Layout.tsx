@@ -4,78 +4,41 @@ import FooterFillTitle from "@/components/sections/footer/FooterFillTitle";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground font-sans">
       <header data-webild-section="Header">
         <NavbarProductBar
-          brand="Aria Max"
-          logoPath="M2.5 10.25a1.25 1.25 0 0 1 2.5 0v3.5a1.25 1.25 0 0 1-2.5 0ZM7.25 6.75a1.25 1.25 0 0 1 2.5 0v10.5a1.25 1.25 0 0 1-2.5 0ZM12 2.75a1.25 1.25 0 0 1 2.5 0v18.5a1.25 1.25 0 0 1-2.5 0ZM16.75 7.75a1.25 1.25 0 0 1 2.5 0v8.5a1.25 1.25 0 0 1-2.5 0ZM21.5 10.75a1.25 1.25 0 0 1 2.5 0v2.5a1.25 1.25 0 0 1-2.5 0Z"
+          brand="easy ed"
           links={[
             {
-              text: "Store",
-              href: "#hero"
+              text: "How it works",
+              href: "#how-it-works"
             },
             {
-              text: "Headphones",
-              href: "#hero"
+              text: "Proof",
+              href: "#proof"
             },
             {
-              text: "Earbuds",
-              href: "#hero"
-            },
-            {
-              text: "Speakers",
-              href: "#hero"
-            },
-            {
-              text: "Home Audio",
-              href: "#hero"
-            },
-            {
-              text: "Studio",
-              href: "#hero"
-            },
-            {
-              text: "Gaming",
-              href: "#hero"
-            },
-            {
-              text: "Kids",
-              href: "#hero"
-            },
-            {
-              text: "Accessories",
-              href: "#hero"
-            },
-            {
-              text: "Offers",
-              href: "#hero"
-            },
-            {
-              text: "Support",
-              href: "#hero"
+              text: "Waitlist",
+              href: "#waitlist"
             }
           ]}
           menuLinks={[
             {
-              text: "Design",
-              href: "#design"
+              text: "How it works",
+              href: "#how-it-works"
             },
             {
-              text: "Highlights",
-              href: "#highlights"
+              text: "Proof",
+              href: "#proof"
             },
             {
-              text: "Sound",
-              href: "#sound"
-            },
-            {
-              text: "Everyday",
-              href: "#everyday"
+              text: "Waitlist",
+              href: "#waitlist"
             }
           ]}
           button={{
-            text: "Buy",
-            href: "#buy"
+            text: "Join the waitlist",
+            href: "#waitlist"
           }}
         />
       </header>
@@ -84,7 +47,10 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterFillTitle
-          title="Aria"
+          title="easy ed"
+          motto="Learning? Come on man, that's too easy."
+          instagram="@_easyed_"
+          copyright="© 2026 Easy Ed"
         />
       </footer>
     </div>

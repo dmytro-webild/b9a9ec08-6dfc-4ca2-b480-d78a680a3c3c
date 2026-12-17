@@ -98,6 +98,26 @@ export const buildHeadphones = (source: THREE.Object3D) => {
     };
   });
 
+  const hasHeadphoneRoles = found.some((mesh) => ROLES.some(([test]) => test.test(materialOf(mesh).name)));
+
+  if (!hasHeadphoneRoles) {
+    found.forEach((sourceMesh) => {
+      const matrix = shift.clone().multiply(sourceMesh.matrixWorld);
+      const clonedMesh = sourceMesh.clone();
+      clonedMesh.geometry = bake(sourceMesh.geometry, matrix);
+      root.add(clonedMesh);
+    });
+    return {
+      root,
+      size,
+      materials: {} as Record<Role, THREE.MeshPhysicalMaterial>,
+      tint: () => {},
+      dispose: () => {
+        root.children.forEach((child) => (child as THREE.Mesh).geometry?.dispose());
+      },
+    };
+  }
+
   found.forEach((source) => {
     const role = ROLES.find(([test]) => test.test(materialOf(source).name))?.[1] ?? "dial";
     const matrix = shift.clone().multiply(source.matrixWorld);

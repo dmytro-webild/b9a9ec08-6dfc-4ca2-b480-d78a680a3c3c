@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -8,44 +8,44 @@
 }
 
 :root {
-  --primary-cta: #0071e3;
-  --primary-cta-text: #ffffff;
-  --secondary-cta: #28262e;
-  --secondary-cta-text: #f5f5f7;
-  --background-accent: #b7a5dc;
+  --primary-cta: #FFD21F;
+  --primary-cta-text: #14102B;
+  --secondary-cta: #221D40;
+  --secondary-cta-text: #FFF7DB;
+  --background-accent: #FFD21F;
 
-  --background: #000000;
-  --foreground: #f5f5f7;
-  --card: #111111;
-  --card-foreground: var(--foreground);
+  --background: #14102B;
+  --foreground: #FFF7DB;
+  --card: #221D40;
+  --card-foreground: #FFF7DB;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #161617;
-  --muted-foreground: #86868b;
-  --accent: var(--background-accent);
-  --accent-foreground: #000000;
-  --deep: #000000;
-  --deep-foreground: #f5f5f7;
-  --feature-muted: var(--muted-foreground);
+  --muted: #221D40;
+  --muted-foreground: rgba(255, 247, 219, 0.7);
+  --accent: #FFD21F;
+  --accent-foreground: #14102B;
+  --deep: #14102B;
+  --deep-foreground: #FFF7DB;
+  --feature-muted: rgba(255, 247, 219, 0.75);
   --link: var(--primary);
   --control: var(--secondary);
   --destructive: #ff453a;
   --destructive-foreground: #ffffff;
-  --border: #333336;
+  --border: rgba(255, 210, 31, 0.25);
   --input: var(--border);
   --ring: var(--primary-cta);
-  --tint-1: linear-gradient(120deg, #5d2f22, #26130e);
-  --tint-2: linear-gradient(240deg, #463763, #1b1529);
-  --tint-3: linear-gradient(240deg, #4a4136, #1c1813);
-  --title-tint: linear-gradient(100deg, #ffc48a 4%, var(--foreground) 42%, var(--foreground) 56%, #8fb4ff 98%);
+  --tint-1: linear-gradient(120deg, #322659, #14102B);
+  --tint-2: linear-gradient(240deg, #FFD21F, #322659);
+  --tint-3: linear-gradient(240deg, #221D40, #14102B);
+  --title-tint: linear-gradient(100deg, #FFD21F 4%, var(--foreground) 42%, var(--foreground) 56%, #FFD21F 98%);
 
-  --font-heading: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Quicksand", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  --font-label: "Outfit", sans-serif;
   --heading-weight: 600;
   --heading-tracking: -0.015em;
   --heading-leading: 1.07;

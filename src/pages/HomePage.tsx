@@ -8,331 +8,241 @@ import PricingProductBuy from "@/components/sections/pricing/PricingProductBuy";
 import LoaderMarkOrbit from "@/components/loaders/LoaderMarkOrbit";
 import HeadphoneStage from "@/components/kit/HeadphoneStage";
 
+const MASCOT_MODEL_URL = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/models/65875cab-ebc7-4ef4-98ab-091ab5cf066b.glb";
+
+const RENDER_APP_PHONE = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797533723992-mb0aifxm.png";
+const RENDER_STUCK_11PM = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797533723993-ib294kzc.png";
+const RENDER_ASK_BOOK = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797533723990-vxxb6yit.webp";
+const RENDER_PRACTISE_FLASHCARDS = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797533723992-ttv1q7px.webp";
+
 export default function HomePage() {
   return (
     <>
       <LoaderMarkOrbit
-        logoPath="M2.5 10.25a1.25 1.25 0 0 1 2.5 0v3.5a1.25 1.25 0 0 1-2.5 0ZM7.25 6.75a1.25 1.25 0 0 1 2.5 0v10.5a1.25 1.25 0 0 1-2.5 0ZM12 2.75a1.25 1.25 0 0 1 2.5 0v18.5a1.25 1.25 0 0 1-2.5 0ZM16.75 7.75a1.25 1.25 0 0 1 2.5 0v8.5a1.25 1.25 0 0 1-2.5 0ZM21.5 10.75a1.25 1.25 0 0 1 2.5 0v2.5a1.25 1.25 0 0 1-2.5 0Z"
-        brand="Aria Max"
+        logoPath="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"
+        brand="Easy Ed"
       />
 
       <HeadphoneStage
+        src={MASCOT_MODEL_URL}
         colorways={[
           {
-            name: "Purple",
-            swatch: "#afa6bb",
-            shell: "#d9cee7",
-            cushion: "#968fa8",
-            band: "#ece6ee"
-          },
-          {
-            name: "Graphite",
-            swatch: "#2a3139",
-            shell: "#565961",
-            cushion: "#202125",
-            band: "#111214"
-          },
-          {
-            name: "Sand",
-            swatch: "#ccbeb1",
-            shell: "#dccfbc",
-            cushion: "#c4b4a4",
-            band: "#efe3d3"
-          },
-          {
-            name: "Blue",
-            swatch: "#91a9b5",
-            shell: "#92a7b0",
-            cushion: "#5e6d75",
-            band: "#64747d"
-          },
-          {
-            name: "Orange",
-            swatch: "#e2a48d",
-            shell: "#f7bba2",
-            cushion: "#ffaf8e",
-            band: "#ffc197"
+            name: "Easy Yellow",
+            swatch: "#FFD21F",
+            shell: "#FFD21F",
+            cushion: "#14102B",
+            band: "#FFD21F"
           }
         ]}
       />
 
       <div id="hero" data-webild-section="HeroProductTurn" data-webild-section-id="HeroProductTurn-1" data-section="hero">
         <HeroProductTurn
-          title="Aria Max"
-          notes={[
-            "From $549 or $45.75/mo. for 12 mo.",
-            "Free delivery and easy returns."
-          ]}
+          pill="The official app drop. Coming soon"
+          title="Easy Ed"
+          tagline="Learning? Come on man, that's too easy."
           primaryButton={{
-            text: "Buy",
-            href: "#buy"
+            text: "Join the waitlist",
+            href: "#waitlist"
           }}
+          notes={[
+            "Free to join. Grades 8 to 12 first."
+          ]}
           model={{
-            ry: -24,
-            rx: 3,
-            light: 0.55,
-            color: "Graphite"
+            ry: -20,
+            rx: 5,
+            light: 0.9,
+            color: "Easy Yellow"
           }}
         />
       </div>
 
-      <div id="design" data-webild-section="FeaturesModelFlight" data-webild-section-id="FeaturesModelFlight-1" data-section="features">
+      <div id="how-it-works" data-webild-section="FeaturesModelFlight" data-webild-section-id="FeaturesModelFlight-1" data-section="features">
         <FeaturesModelFlight
-          ariaLabel="Design"
+          ariaLabel="How it works"
           items={[
             {
-              title: "Turn it up by touch.",
-              description: "The control dial sits right under your finger, for volume, calls and tracks.",
+              title: "Ask anything.",
+              description: "Any question, explained at your level, step by step.",
               model: {
-                ry: -52,
+                ry: -48,
                 rx: 8,
-                rz: -14,
-                color: "Orange"
+                rz: -10,
+                color: "Easy Yellow"
               }
             },
             {
-              title: "Soft where it counts.",
-              description: "Memory foam wrapped in knit seals gently around your ear.",
+              title: "It plans your revision.",
+              description: "Add exam dates, get a short plan for every day.",
               side: "right",
               model: {
-                ry: -150,
+                ry: -140,
                 rx: 4,
-                rz: 12,
-                color: "Purple"
+                rz: 10,
+                color: "Easy Yellow"
               }
             },
             {
-              title: "Light on top.",
-              description: "A breathable canopy spreads the weight, so you forget it is there.",
+              title: "It tests you like the exam.",
+              description: "Questions for your subject and exam board, marked instantly.",
               model: {
-                ry: -215,
-                rx: 28,
-                rz: -8,
-                color: "Sand"
+                ry: -210,
+                rx: 22,
+                rz: -6,
+                color: "Easy Yellow"
               }
             }
           ]}
         />
       </div>
 
-      <div id="highlights" data-webild-section="FeaturesHighlightRail" data-webild-section-id="FeaturesHighlightRail-1" data-section="features">
+      <div id="changes" data-webild-section="FeaturesHighlightRail" data-webild-section-id="FeaturesHighlightRail-1" data-section="features">
         <FeaturesHighlightRail
-          title="See what stands out."
+          title="See what changes."
           items={[
             {
-              title: "Noise cancelling that shifts with you, from the street to the plane.",
-              model: {
-                ry: -128,
-                rx: 14,
-                rz: 8,
-                scale: 2.1,
-                fx: 0,
-                fy: -0.16,
-                light: 0.6,
-                color: "Graphite"
-              },
+              title: "11pm. Test tomorrow. Still lost? Not anymore.",
+              imageSrc: RENDER_STUCK_11PM,
+              imageAlt: "Stack of study books with alarm clock at 11pm",
               side: "left"
             },
             {
-              title: "Knit cushions that stay soft and cool for hours.",
-              model: {
-                ry: -36,
-                scale: 1.9,
-                fx: 0.07,
-                fy: -0.2,
-                color: "Orange"
-              },
-              background: "var(--tint-1)"
+              title: "Stuck? Ask. It explains it your way.",
+              imageSrc: RENDER_ASK_BOOK,
+              imageAlt: "Open book with floating 3D maths and science symbols",
+              side: "right"
             },
             {
-              title: "A woven canopy that spreads the weight, so you forget it is there.",
-              model: {
-                rx: 24,
-                scale: 1.4,
-                fy: 0.3,
-                color: "Sand"
-              },
-              background: "var(--tint-3)",
-              side: "left"
+              title: "It remembers what you're about to forget.",
+              imageSrc: RENDER_PRACTISE_FLASHCARDS,
+              imageAlt: "Stack of smart flashcards with pencil and timer"
             },
             {
-              title: "One crown for volume, calls and tracks.",
+              title: "Walk into the exam already knowing.",
               model: {
-                ry: -42,
-                rx: 12,
+                ry: 35,
+                rx: 10,
                 scale: 1.8,
-                fx: 0.24,
-                fy: -0.14,
-                color: "Purple"
+                color: "Easy Yellow"
               },
-              background: "var(--tint-2)"
+              side: "left"
+            },
+            {
+              title: "Too easy. Coming to your phone.",
+              imageSrc: RENDER_APP_PHONE,
+              imageAlt: "Easy Ed mobile app preview on phone"
             }
           ]}
         />
       </div>
 
-      <div id="sound" data-webild-section="FeaturesWornPortrait" data-webild-section-id="FeaturesWornPortrait-1" data-section="features">
+      <div id="portrait" data-webild-section="FeaturesWornPortrait" data-webild-section-id="FeaturesWornPortrait-1" data-section="features">
         <FeaturesWornPortrait
-          title="Sound with room to move."
-          description="A custom driver in each cup keeps bass tight and voices clear, however loud you listen."
-          videoSrc="https://storage.googleapis.com/webild/default/templates/premium-headphones/worn-1600.mp4"
-          posterSrc="https://storage.googleapis.com/webild/default/templates/premium-headphones/worn-poster-1600.webp"
-          grainSrc="https://storage.googleapis.com/webild/default/templates/premium-headphones/grain-1600.webp"
-          videoAlt="A woman listening to music with her eyes closed, wearing Aria Max"
+          title="Learning with room to breathe."
+          imageSrc={RENDER_APP_PHONE}
+          imageAlt="Easy Ed mobile app interface"
           items={[
             {
-              icon: "activity",
-              title: "Adaptive sound",
-              description: "listens inside the cup and tunes the sound to the shape of your ear, many times a second. Every song keeps its warmth and detail, even if you wear glasses or move around."
+              icon: "Sparkles",
+              title: "Hint ladder",
+              description: "A nudge, then a bigger hint, then the full solution, so you learn it, not copy it."
             },
             {
-              icon: "waves",
-              title: "Lossless audio",
-              description: "over USB-C brings out every detail of the recording when you plug in. Hear the breath before a verse and the room around the band, just as it was mixed."
+              icon: "RefreshCw",
+              title: "No mistake twice",
+              description: "Every lost mark comes back after 1, 3 and 7 days until it sticks."
             },
             {
-              icon: "radio",
-              title: "Spatial sound",
-              description: "puts music and films all around you, and keeps them in place when you turn your head. It feels less like wearing headphones and more like sitting in the best seat."
+              icon: "Target",
+              title: "Know what you know",
+              description: "Rate your confidence, watch each topic go red to gold."
             }
           ]}
         />
       </div>
 
-      <div id="noise" data-webild-section="FeaturesSoundRing" data-webild-section-id="FeaturesSoundRing-1" data-section="features">
+      <div id="calm" data-webild-section="FeaturesSoundRing" data-webild-section-id="FeaturesSoundRing-1" data-section="features">
         <FeaturesSoundRing
-          tag="Active Noise Cancellation"
-          title="The world, turned down."
-          lead="Microphones on both cups listen to the noise around you"
-          description="and cancel it before it reaches your ear. Step onto a train or into a busy office and it simply fades. When you want the world back, press one button and ambient mode lets it in."
+          tag="Mindset & Calm"
+          title="Exam stress, turned down."
+          lead="A 2-minute pre-exam calm routine,"
+          description="break reminders and wind-down prompts to keep your mind sharp and steady."
           stats={[
             {
-              label: "Listens with",
-              value: "8 mics",
-              description: "that find the noise and cancel it"
+              label: "Pre-exam routine",
+              value: "2 min",
+              description: "Quick calm routine before entering the test room"
             },
             {
-              label: "Stays quiet for",
-              value: "20 hours",
-              description: "of listening on a single charge"
+              label: "Smart pacing",
+              value: "100%",
+              description: "Built-in break reminders and wind-down prompts"
             }
           ]}
         />
       </div>
 
-      <div id="everyday" data-webild-section="FeaturesTallCards" data-webild-section-id="FeaturesTallCards-1" data-section="features">
+      <div id="proof" data-webild-section="FeaturesTallCards" data-webild-section-id="FeaturesTallCards-1" data-section="features">
         <FeaturesTallCards
-          title="Easy from the first minute."
+          title="Already proven on one of the hardest degrees there is."
+          intro="Before school, we built Easy Ed for university actuarial science students, and they loved it. Inside:"
+          closeNote="If it makes actuarial science easy, imagine Grade 10 maths."
           items={[
             {
-              title: "Battery.",
-              description: "Five minutes of charge adds about an hour and a half.",
-              headline: "Up to 20 hours of listening",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/premium-headphones/dance-1600.webp",
-              imageAlt: "Woman dancing with blue headphones on"
+              stat: "131",
+              title: "131 lessons",
+              description: "in small steps"
             },
             {
-              title: "Comfort.",
-              description: "Foam cushions wrapped in knit follow the shape of your head.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/premium-headphones/cushion-1600.webp",
-              imageAlt: "Close view of an orange ear cushion"
+              stat: "686",
+              title: "686 practice questions",
+              description: "new numbers every time"
             },
             {
-              title: "Fit.",
-              description: "The canopy flexes to spread weight evenly.",
-              headline: "Light on top",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/premium-headphones/canopy-1600.webp",
-              imageAlt: "Sand headband canopy"
+              stat: "434",
+              title: "434 smart flashcards",
+              description: "spaced so they stick"
             },
             {
-              title: "Case.",
-              description: "Slip them in and they switch to low power by themselves.",
-              headline: "Flat in your bag",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/premium-headphones/side-1600.webp",
-              imageAlt: "Purple headphones from the side"
-            },
-            {
-              title: "Sharing.",
-              description: "Pair two sets to one phone and listen together.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/premium-headphones/calm-1600.webp",
-              imageAlt: "Person with orange headphones listening with eyes closed"
+              stat: "8",
+              title: "8 full mock exams",
+              description: "timed, with mark schemes"
             }
           ]}
         />
       </div>
 
-      <div id="buy" data-webild-section="PricingProductBuy" data-webild-section-id="PricingProductBuy-1" data-section="pricing">
+      <div id="waitlist" data-webild-section="PricingProductBuy" data-webild-section-id="PricingProductBuy-1" data-section="pricing">
         <PricingProductBuy
-          title="Pick your colour."
-          name="Aria Max"
-          price="$549"
-          description="Comes with a soft case and a USB-C cable."
-          colors={[
-            {
-              name: "Purple",
-              swatch: "#afa6bb",
-              shell: "#d9cee7",
-              cushion: "#968fa8",
-              band: "#ece6ee"
-            },
-            {
-              name: "Graphite",
-              swatch: "#2a3139",
-              shell: "#565961",
-              cushion: "#202125",
-              band: "#111214"
-            },
-            {
-              name: "Sand",
-              swatch: "#ccbeb1",
-              shell: "#dccfbc",
-              cushion: "#c4b4a4",
-              band: "#efe3d3"
-            },
-            {
-              name: "Blue",
-              swatch: "#91a9b5",
-              shell: "#92a7b0",
-              cushion: "#5e6d75",
-              band: "#64747d"
-            },
-            {
-              name: "Orange",
-              swatch: "#e2a48d",
-              shell: "#f7bba2",
-              cushion: "#ffaf8e",
-              band: "#ffc197"
-            }
-          ]}
+          title="Be first when it drops."
+          name="Easy Ed Waitlist"
+          price="Free to join"
+          description="Get early access, release updates and exclusive drops for your grade."
+          chips={["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12", "Parent", "Teacher"]}
           primaryButton={{
-            text: "Buy",
-            href: "#buy"
+            text: "Join the waitlist"
           }}
+          note="Early spots get in first. No spam, ever."
           model={{
             ry: -24,
-            rx: 3,
-            scale: 1.1
+            rx: 5,
+            scale: 1.2
           }}
           items={[
             {
-              icon: "truck",
-              title: "Free delivery",
-              description: "At your door in two to four days."
+              icon: "BookOpen",
+              title: "Every subject",
+              description: "CAPS, IEB, Cambridge and more"
             },
             {
-              icon: "undo",
-              title: "Easy returns",
-              description: "Send it back if it is not for you."
+              icon: "Sparkles",
+              title: "Built to be affordable",
+              description: "High quality study tools for every student"
             },
             {
-              icon: "credit-card",
-              title: "Pay over time",
-              description: "Split the price into monthly payments."
-            },
-            {
-              icon: "recycle",
-              title: "Trade in",
-              description: "Get credit for your old pair."
+              icon: "Smartphone",
+              title: "Made for your phone",
+              description: "Study anywhere, anytime on iOS and Android"
             }
           ]}
         />
