@@ -37,8 +37,8 @@ const NavbarProductBar = ({
         <nav aria-label="Main" className="mx-auto flex h-14 w-[min(100%-2.5rem,68rem)] items-center justify-between">
           <a href="#hero" aria-label={brand} className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-foreground transition-opacity hover:opacity-90">
             <img
-              src="/easyed-logo.png"
-              alt="Easy Ed logo"
+              src="https://img.b2bpic.net/free-photo/pencil-icon-front-side-with-white-background_187299-39922.jpg"
+              alt="Pencil Icon Front Side With White Background"
               className="size-7 rounded-md object-contain"
             />
             <span className="font-heading text-xl font-bold tracking-tight">{brand}</span>
@@ -59,8 +59,8 @@ const NavbarProductBar = ({
         <div className="flex h-14 items-center justify-between px-6 border-b border-border/40">
           <div className="flex items-center gap-2">
             <img
-              src="/easyed-logo.png"
-              alt="Easy Ed logo"
+              src="https://img.b2bpic.net/free-photo/check-mark-button-front-side-with-white-background_187299-39756.jpg"
+              alt="Check Mark Button Front Side With White Background"
               className="size-7 rounded-md object-contain"
             />
             <span className="font-heading text-xl font-bold">{brand}</span>
