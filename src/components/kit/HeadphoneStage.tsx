@@ -177,7 +177,11 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
 
     const scan = () => {
       slots = [...document.querySelectorAll<HTMLElement>("[data-hp]")].map((el) => ({ el, data: JSON.parse(el.dataset.hp ?? "{}") as HeadphoneSlot }));
-      cards = [...document.querySelectorAll<HTMLCanvasElement>("canvas[data-hp-card]")].flatMap((canvas) => (canvas.nextElementSibling ? [{ canvas, box: canvas.nextElementSibling, pose: JSON.parse(canvas.dataset.hpCard ?? "{}") as HeadphoneCard }] : []));
+      cards = [...document.querySelectorAll<HTMLCanvasElement>("canvas[data-hp-card]")].flatMap((canvas) => {
+        const next = canvas.nextElementSibling;
+        const box = (next && next.getBoundingClientRect().width > 2 && next.getBoundingClientRect().height > 2) ? next : (canvas.parentElement ?? canvas);
+        return [{ canvas, box, pose: JSON.parse(canvas.dataset.hpCard ?? "{}") as HeadphoneCard }];
+      });
     };
 
     const resize = () => {
@@ -352,7 +356,7 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
       model.tint(v.slice(COLORS));
       root.updateMatrix();
       const floor = ground - left;
-      const cast = 0.85 * arrive * clamp01(1 - window.scrollY / (vh * 0.6));
+      const cast = 0;
       if (cast > 0.01) {
         scene.overrideMaterial = flat;
         renderer.setRenderTarget(shade);
@@ -362,7 +366,7 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
         veil.material.uniforms.uCast.value = cast;
         veil.material.uniforms.uAspect.value = vw / Math.max(1, vh);
       }
-      const power = clamp01(intro * 3 - 1.4) * clamp01(1 - left / (vh * 0.4));
+      const power = 0;
       if (power > 0.01) {
         const turned = scene.environmentRotation.y;
         flip.add(root);
