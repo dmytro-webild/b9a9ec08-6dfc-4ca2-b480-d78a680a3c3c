@@ -144,6 +144,7 @@ export default function HomePage() {
       <div id="portrait" data-webild-section="FeaturesWornPortrait" data-webild-section-id="FeaturesWornPortrait-1" data-section="features">
         <FeaturesWornPortrait
           title="Learning with room to breathe."
+          description="Three tools that turn stuck into sorted."
           imageSrc={RENDER_APP_PHONE}
           imageAlt="Easy Ed mobile app interface"
           items={[
