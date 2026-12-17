@@ -59,7 +59,7 @@ const NavbarProductBar = ({
         <div className="flex h-14 items-center justify-between px-6 border-b border-border/40">
           <div className="flex items-center gap-2">
             <img
-              src="https://img.b2bpic.net/free-photo/check-mark-button-front-side-with-white-background_187299-39756.jpg"
+              src="https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797535931579-zq20ik11.png"
               alt="Check Mark Button Front Side With White Background"
               className="size-7 rounded-md object-contain"
             />
