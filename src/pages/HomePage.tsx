@@ -181,7 +181,7 @@ export default function HomePage() {
             },
             {
               label: "Smart pacing",
-              value: "100%",
+              value: "Built in",
               description: "Built-in break reminders and wind-down prompts"
             }
           ]}
