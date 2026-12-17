@@ -10,11 +10,11 @@ type FlightItem = { title: string; description?: string; model?: HeadphoneSlot; 
 
 type FeaturesModelFlightProps = { items?: FlightItem[]; ariaLabel?: string; className?: string };
 
-const FeaturesModelFlight = ({ items = [{ title: "One clear idea." }], ariaLabel = "Design", className }: FeaturesModelFlightProps) => {
+const FeaturesModelFlight = ({ items = [{ title: "One clear idea." }], ariaLabel = "How it works", className }: FeaturesModelFlightProps) => {
   const reduce = useReducedMotion() ?? false;
   const [narrow] = useState(() => typeof window !== "undefined" && window.innerWidth < 880);
   return (
-    <section aria-label={ariaLabel} data-scene className={cn("w-full overflow-x-clip", className)}>
+    <section id="how-it-works" aria-label={ariaLabel} data-scene className={cn("w-full overflow-x-clip scroll-mt-14", className)}>
       {items.map((item, i) => (
         <div key={item.title} className="relative mx-auto flex h-svh w-[min(var(--container),82rem)] items-end pb-16 lg:h-[92svh] lg:items-center lg:pb-0">
           {item.model && <div aria-hidden="true" {...headphoneSlot(item.model)} className={cn("absolute inset-x-6 bottom-[36%] top-20 lg:bottom-[15%] lg:top-[10%] lg:w-[56%] xl:w-[62%]", item.side === "right" ? "lg:left-0 lg:right-auto" : "lg:left-auto lg:right-0")} />}

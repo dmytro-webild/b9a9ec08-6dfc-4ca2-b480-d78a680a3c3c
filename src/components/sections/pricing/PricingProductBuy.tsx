@@ -1,7 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import Icon from "@/components/kit/Icon";
-import { headphoneCard, setHeadphoneColor, useHeadphoneColor, type HeadphoneCard } from "@/components/kit/headphoneStore";
+import { headphoneCard, type HeadphoneCard } from "@/components/kit/headphoneStore";
+import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -10,65 +14,123 @@ type PricingProductBuyProps = {
   name?: string;
   price?: string;
   description?: string;
-  colors?: { name: string; swatch: string; [key: string]: string }[];
-  primaryButton?: { text: string; href: string };
+  chips?: string[];
+  primaryButton?: { text: string; href?: string };
+  note?: string;
   items?: { icon?: string; title: string; description?: string }[];
   model?: HeadphoneCard;
   className?: string;
 };
 
+const DEFAULT_CHIPS = ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12", "Parent", "Teacher"];
+
 const PricingProductBuy = ({
-  title = "Make it yours.",
-  name = "Product",
-  price = "$0",
-  description,
-  colors = [],
-  primaryButton = { text: "Buy", href: "#" },
-  items = [],
+  title = "Be first when it drops.",
+  name = "Easy Ed Waitlist",
+  price = "Free to join",
+  description = "Get early access, release updates and exclusive drops for your grade.",
+  chips = DEFAULT_CHIPS,
+  primaryButton = { text: "Join the waitlist" },
+  note = "Early spots get in first. No spam, ever.",
+  items = [
+    { icon: "BookOpen", title: "Every subject", description: "CAPS, IEB, Cambridge and more" },
+    { icon: "Sparkles", title: "Built to be affordable", description: "High quality study tools for every student" },
+    { icon: "Smartphone", title: "Made for your phone", description: "Study anywhere, anytime on iOS and Android" }
+  ],
   model,
   className,
 }: PricingProductBuyProps) => {
-  const active = useHeadphoneColor();
+  const [selectedChip, setSelectedChip] = useState("Grade 10");
+  const form = useSiteForm();
+
   return (
-    <section aria-label={title} className={cn("w-full bg-background pb-[var(--section-space)] text-foreground", className)}>
+    <section id="waitlist" aria-label={title} className={cn("w-full bg-background pb-[var(--section-space)] scroll-mt-14 text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <h2 className="type-section relative z-20 text-balance lg:w-3/4">{title}</h2>
-        <div className="mt-8 grid items-center gap-6 overflow-hidden rounded-[var(--radius-card)] bg-card p-6 text-card-foreground lg:mt-14 lg:h-[42.5rem] lg:grid-cols-2 lg:p-16">
-          <div aria-hidden="true" className="relative h-[20rem] w-full lg:h-full">
+        <h2 className="type-section relative z-20 text-balance font-bold lg:w-3/4">{title}</h2>
+        <div className="mt-8 grid items-center gap-8 overflow-hidden rounded-[var(--radius-card)] bg-card border border-border/40 p-6 text-card-foreground lg:mt-12 lg:min-h-[42rem] lg:grid-cols-2 lg:p-14 shadow-2xl">
+          <div aria-hidden="true" className="relative h-[18rem] w-full lg:h-full flex items-center justify-center">
             {model && <canvas {...headphoneCard({ still: true, ...model })} className="absolute inset-0 size-full" />}
-            <div className="absolute inset-0" />
+            <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60 lg:hidden" />
           </div>
-          <div className="relative z-20 flex flex-col items-center pb-6 text-center lg:items-start lg:pb-0 lg:text-left">
-            <h3 className="type-section">{name}</h3>
-            {description && <p className="type-body mt-4 max-w-[24em] text-balance">{description}</p>}
-            <div role="radiogroup" aria-label="Colour" className="mt-8 flex gap-3">
-              {colors.map((color, i) => (
-                <button
-                  key={color.name}
-                  type="button"
-                  role="radio"
-                  aria-checked={i === active}
-                  aria-label={color.name}
-                  onClick={() => setHeadphoneColor(i)}
-                  style={{ background: color.swatch }}
-                  className={cn("size-8 cursor-pointer rounded-full border-3 border-card ring-2 transition-shadow duration-300", i === active ? "ring-primary" : "ring-border")}
+
+          <div className="relative z-20 flex flex-col items-start text-left">
+            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 border border-primary/30 px-3 py-1 text-xs font-semibold text-primary">
+              <span className="size-2 rounded-full bg-primary" />
+              {price}
+            </div>
+
+            <h3 className="type-section font-bold mt-4 text-foreground">{name}</h3>
+            {description && <p className="type-body mt-2 max-w-[28em] text-foreground/80">{description}</p>}
+
+            <div className="mt-6 w-full">
+              <label className="text-xs font-bold uppercase tracking-wider text-foreground/75 block mb-2.5">
+                Select your grade or role:
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {chips.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => setSelectedChip(chip)}
+                    className={cn(
+                      "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border",
+                      selectedChip === chip
+                        ? "bg-primary text-primary-foreground border-primary shadow-[0_0_15px_rgba(255,210,31,0.3)]"
+                        : "bg-background/60 text-foreground/80 border-border/60 hover:border-primary/40"
+                    )}
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <form onSubmit={form.onSubmit} className="mt-8 w-full max-w-md">
+              {form.honeypot}
+              <input type="hidden" name="grade_role" value={selectedChip} />
+              
+              <div className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="Enter your email address..."
+                  className="flex-1 rounded-full bg-background border border-border/80 px-5 py-3 text-sm text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
-              ))}
-            </div>
-            <p className="type-small mt-3 font-semibold">{colors[active]?.name}</p>
-            <div className="mt-8 flex items-center gap-6">
-              <p className="type-lead whitespace-nowrap">{price}</p>
-              <a href={primaryButton.href} className="btn-primary">{primaryButton.text}</a>
-            </div>
+                <button
+                  type="submit"
+                  disabled={form.sending}
+                  className="btn-primary font-bold px-6 py-3 text-sm whitespace-nowrap shadow-[0_0_20px_rgba(255,210,31,0.3)] hover:shadow-[0_0_25px_rgba(255,210,31,0.5)] transition-all"
+                >
+                  {form.sending ? "Joining..." : primaryButton.text}
+                </button>
+              </div>
+
+              {form.sent && (
+                <p className="mt-3 text-sm font-semibold text-primary">
+                  You're on the list! We'll notify you as soon as Easy Ed drops.
+                </p>
+              )}
+              {form.failed && (
+                <p className="mt-3 text-sm text-destructive">
+                  Something went wrong. Please try again.
+                </p>
+              )}
+
+              {note && <p className="type-small mt-3 text-foreground/60">{note}</p>}
+            </form>
           </div>
         </div>
+
         {items.length > 0 && (
-          <div className="relative z-20 mt-5 grid gap-5 lg:grid-cols-4">
+          <div className="relative z-20 mt-6 grid gap-6 lg:grid-cols-3">
             {items.map((item) => (
-              <div key={item.title} className="rounded-[var(--radius-card)] bg-card p-8 text-card-foreground lg:min-h-[20rem]">
+              <div key={item.title} className="rounded-[var(--radius-card)] bg-card border border-border/40 p-8 text-card-foreground min-h-[14rem] flex flex-col justify-between hover:border-primary/40 transition-colors">
                 <Icon name={item.icon} aria-hidden="true" strokeWidth={1.5} className="size-9 text-primary" />
-                <h3 className="type-lead mt-5 text-balance">{item.title}</h3>
-                <p className="type-body mt-3">{item.description}</p>
+                <div>
+                  <h4 className="type-lead font-bold text-foreground text-balance">{item.title}</h4>
+                  <p className="type-body mt-2 text-foreground/75">{item.description}</p>
+                </div>
               </div>
             ))}
           </div>
