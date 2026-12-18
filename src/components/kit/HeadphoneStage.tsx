@@ -87,13 +87,16 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.1;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
     } catch {
       headphoneState.shown = 1;
       setHeadphonesLoaded(true);
       ready();
       return;
     }
-    let ratio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 880 ? 1.5 : 1.75);
+    let ratio = Math.min(window.devicePixelRatio || 1, 2);
     const canvas = renderer.domElement;
     canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
     host.appendChild(canvas);
@@ -109,17 +112,20 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
 
     const createYellowGlowTexture = () => {
       const c = document.createElement("canvas");
-      c.width = 256;
-      c.height = 256;
+      c.width = 512;
+      c.height = 512;
       const ctx = c.getContext("2d")!;
-      const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+      const g = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
       g.addColorStop(0, "rgba(255, 210, 31, 0.85)");
-      g.addColorStop(0.35, "rgba(255, 210, 31, 0.45)");
-      g.addColorStop(0.65, "rgba(255, 210, 31, 0.12)");
+      g.addColorStop(0.25, "rgba(255, 210, 31, 0.45)");
+      g.addColorStop(0.55, "rgba(255, 210, 31, 0.15)");
       g.addColorStop(1, "rgba(255, 210, 31, 0)");
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 256, 256);
-      return new THREE.CanvasTexture(c);
+      ctx.fillRect(0, 0, 512, 512);
+      const texture = new THREE.CanvasTexture(c);
+      texture.minFilter = THREE.LinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      return texture;
     };
 
     const yellowGlowMesh = new THREE.Mesh(
@@ -129,9 +135,11 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
+        depthTest: false,
         side: THREE.DoubleSide,
       })
     );
+    yellowGlowMesh.renderOrder = -1;
     yellowGlowMesh.frustumCulled = false;
     scene.add(yellowGlowMesh);
 
@@ -264,6 +272,14 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
       const shown = cards.map((card) => ({ ...card, view: card.canvas.getBoundingClientRect() })).filter(({ view }) => view.width > 2 && view.bottom > 0 && view.top < vh && view.right > 2 && view.left < vw - 2);
       if (!shown.length) return;
       const { root } = built;
+
+      const origPos = root.position.clone();
+      const origRot = root.rotation.clone();
+      const origScale = root.scale.clone();
+      const origGlowVis = yellowGlowMesh.visible;
+
+      yellowGlowMesh.visible = false;
+
       shown.forEach(({ canvas, box, pose, view }) => {
         const rect = box.getBoundingClientRect();
         const fit = Math.min(1, vw / view.width, vh / view.height);
@@ -285,11 +301,6 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
         root.position.set((x - w / 2) * unit, (h / 2 - y) * unit, 0);
         root.rotation.set(((pose.rx ?? 0) + rise * 10 + pointer.y * 2) * DEG, ((pose.ry ?? 0) + cardTurn + slide * 46 + rise * 22 + pointer.x * 4) * DEG, (pose.rz ?? 0) * DEG);
 
-        const glowSize = (px / (built.size.y || 1)) * unit * 2.8;
-        yellowGlowMesh.scale.set(glowSize, glowSize, 1);
-        yellowGlowMesh.position.set(root.position.x, root.position.y - (px / (built.size.y || 1)) * unit * 0.42, -0.4);
-        yellowGlowMesh.visible = true;
-
         scene.environmentIntensity = pose.light ?? POSE.light;
         built.tint(colorsOf(pose.color));
         camera.aspect = w / h;
@@ -300,6 +311,12 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
         context?.clearRect(0, 0, wide, tall);
         context?.drawImage(renderer.domElement, 0, renderer.domElement.height - tall, wide, tall, 0, 0, wide, tall);
       });
+
+      root.position.copy(origPos);
+      root.rotation.copy(origRot);
+      root.scale.copy(origScale);
+      yellowGlowMesh.visible = origGlowVis;
+
       renderer.setViewport(0, 0, vw, vh);
       camera.aspect = vw / Math.max(1, vh);
       camera.updateProjectionMatrix();
@@ -330,9 +347,9 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
       pointer.y = lerp(pointer.y, pointer.ty, 1 - Math.exp(-dt * 3));
       headphoneState.spin = calm ? 0 : Math.max(0, headphoneState.spin - dt / 1.1);
 
-      slow = raw > 24 && raw < 200 ? slow + 1 : Math.max(0, slow - 0.5);
-      if (slow > 45 && ratio > 0.8) {
-        ratio = Math.max(0.75, ratio * 0.8);
+      slow = raw > 35 && raw < 200 ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 90 && ratio > 1.25) {
+        ratio = Math.max(1, ratio * 0.9);
         slow = 0;
         resize();
       }
@@ -347,9 +364,9 @@ const HeadphoneStage = ({ colorways, src = HEADPHONES_URL }: HeadphoneStageProps
       root.position.set((v[0] - vw / 2) * unit, (vh / 2 - v[1] + Math.sin(time * 0.9) * 5 * sway + (1 - arrive) * v[2] * 0.12) * unit, 0);
       root.rotation.set((v[3] + pointer.y * 4 * sway + (1 - arrive) * 35 + Math.cos(time * 0.5) * 1.2 * sway) * DEG, (v[4] + pointer.x * 7 * sway - (1 - arrive) * 360 + Math.sin(time * 0.4) * 2.4 * sway) * DEG, v[5] * DEG);
 
-      const glowScale = (v[2] / (model.size.y || 1)) * unit * 2.8;
+      const glowScale = (v[2] / (model.size.y || 1)) * unit * 3.2;
       yellowGlowMesh.scale.set(glowScale, glowScale, 1);
-      yellowGlowMesh.position.set(root.position.x, root.position.y - (v[2] / (model.size.y || 1)) * unit * 0.42, -0.4);
+      yellowGlowMesh.position.set(root.position.x, root.position.y - (v[2] / (model.size.y || 1)) * unit * 0.05, -2.5);
       yellowGlowMesh.visible = opacity > 0.01;
 
       scene.environmentIntensity = v[7] * clamp01(intro * 5);

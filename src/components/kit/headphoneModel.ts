@@ -51,8 +51,16 @@ const bake = (geometry: THREE.BufferGeometry, matrix: THREE.Matrix4) => {
     for (let i = 0; i < value.count; i += 1) for (let k = 0; k < value.itemSize; k += 1) list[i * value.itemSize + k] = value.getComponent(i, k);
     out.setAttribute(key, new THREE.BufferAttribute(list, value.itemSize));
   });
-  out.setIndex(geometry.index);
-  return out.applyMatrix4(matrix);
+  if (geometry.index) {
+    out.setIndex(geometry.index.clone());
+  }
+  out.applyMatrix4(matrix);
+  if (!out.attributes.normal) {
+    out.computeVertexNormals();
+  }
+  out.computeBoundingBox();
+  out.computeBoundingSphere();
+  return out;
 };
 
 const ROLES: [RegExp, Role][] = [
@@ -105,6 +113,21 @@ export const buildHeadphones = (source: THREE.Object3D) => {
       const matrix = shift.clone().multiply(sourceMesh.matrixWorld);
       const clonedMesh = sourceMesh.clone();
       clonedMesh.geometry = bake(sourceMesh.geometry, matrix);
+      if (Array.isArray(clonedMesh.material)) {
+        clonedMesh.material = clonedMesh.material.map((mat) => {
+          const m = mat.clone();
+          m.depthWrite = true;
+          m.depthTest = true;
+          if ("envMapIntensity" in m) (m as THREE.MeshStandardMaterial).envMapIntensity = 1.2;
+          return m;
+        });
+      } else if (clonedMesh.material) {
+        const m = clonedMesh.material.clone();
+        m.depthWrite = true;
+        m.depthTest = true;
+        if ("envMapIntensity" in m) (m as THREE.MeshStandardMaterial).envMapIntensity = 1.2;
+        clonedMesh.material = m;
+      }
       root.add(clonedMesh);
     });
     return {
@@ -113,7 +136,15 @@ export const buildHeadphones = (source: THREE.Object3D) => {
       materials: {} as Record<Role, THREE.MeshPhysicalMaterial>,
       tint: () => {},
       dispose: () => {
-        root.children.forEach((child) => (child as THREE.Mesh).geometry?.dispose());
+        root.children.forEach((child) => {
+          const mesh = child as THREE.Mesh;
+          mesh.geometry?.dispose();
+          if (Array.isArray(mesh.material)) {
+            mesh.material.forEach((m) => m.dispose());
+          } else {
+            mesh.material?.dispose();
+          }
+        });
       },
     };
   }
