@@ -39,11 +39,13 @@ const NavbarProductBar = ({
       <div className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-background/85 backdrop-blur-[20px] backdrop-saturate-[1.8]">
         <nav aria-label="Main" className="mx-auto flex h-14 w-[min(100%-2.5rem,68rem)] items-center justify-between">
           <a href="/" aria-label={brand} className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-foreground transition-opacity hover:opacity-90">
-            <img
-              src="https://img.b2bpic.net/free-vector/modern-geometric-monoline-logos_23-2147695309.jpg"
-              alt="Modern geometric monoline logos"
-              className="size-7 rounded-md object-contain"
-            />
+            <div className="flex size-8 items-center justify-center rounded-full bg-primary/20 p-1 border border-primary/40 overflow-hidden shrink-0">
+              <img
+                src="/easyed-logo.png"
+                alt="Easy Ed logo"
+                className="size-6 rounded-full object-contain"
+              />
+            </div>
             <span className="font-heading text-xl font-bold tracking-tight">{brand}</span>
           </a>
           <div className="hidden items-center gap-8 lg:flex">
@@ -61,11 +63,13 @@ const NavbarProductBar = ({
       <div className={cn("fixed inset-0 z-[60] bg-background transition-[opacity,visibility] duration-300 lg:hidden", open ? "opacity-100" : "invisible opacity-0")}>
         <div className="flex h-14 items-center justify-between px-6 border-b border-border/40">
           <div className="flex items-center gap-2">
-            <img
-              src="https://img.b2bpic.net/free-photo/image-smiling-confident-businesswoman-asian-lady-pointing-fingers-up-showing-banner-sale-info_1258-94016.jpg"
-              alt="Image of smiling confident businesswoman asian lady pointing fingers up showing banner or sale info"
-              className="size-7 rounded-md object-contain"
-            />
+            <div className="flex size-8 items-center justify-center rounded-full bg-primary/20 p-1 border border-primary/40 overflow-hidden shrink-0">
+              <img
+                src="/easyed-logo.png"
+                alt="Easy Ed logo"
+                className="size-6 rounded-full object-contain"
+              />
+            </div>
             <span className="font-heading text-xl font-bold">{brand}</span>
           </div>
           <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="flex size-9 cursor-pointer items-center justify-center text-foreground"><X aria-hidden="true" strokeWidth={1.5} className="size-5" /></button>

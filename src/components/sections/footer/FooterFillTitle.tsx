@@ -24,11 +24,13 @@ const FooterFillTitle = ({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <img
-              src="/easyed-logo.png"
-              alt="Easy Ed logo"
-              className="size-8 rounded-lg object-contain"
-            />
+            <div className="flex size-9 items-center justify-center rounded-full bg-primary/20 p-1 border border-primary/40 overflow-hidden shrink-0">
+              <img
+                src="/easyed-logo.png"
+                alt="Easy Ed logo"
+                className="size-7 rounded-full object-contain"
+              />
+            </div>
             <span className="font-heading text-2xl font-bold tracking-tight">{title}</span>
           </div>
           {motto && <p className="type-lead font-medium text-foreground/80 max-w-md">"{motto}"</p>}
