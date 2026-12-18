@@ -40,8 +40,8 @@ const NavbarProductBar = ({
         <nav aria-label="Main" className="mx-auto flex h-14 w-[min(100%-2.5rem,68rem)] items-center justify-between">
           <a href="/" aria-label={brand} className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-foreground transition-opacity hover:opacity-90">
             <img
-              src="/easyed-logo.png"
-              alt="Easy Ed logo"
+              src="https://img.b2bpic.net/free-vector/modern-geometric-monoline-logos_23-2147695309.jpg"
+              alt="Modern geometric monoline logos"
               className="size-7 rounded-md object-contain"
             />
             <span className="font-heading text-xl font-bold tracking-tight">{brand}</span>
@@ -62,8 +62,8 @@ const NavbarProductBar = ({
         <div className="flex h-14 items-center justify-between px-6 border-b border-border/40">
           <div className="flex items-center gap-2">
             <img
-              src="/easyed-logo.png"
-              alt="Easy Ed logo"
+              src="https://img.b2bpic.net/free-photo/image-smiling-confident-businesswoman-asian-lady-pointing-fingers-up-showing-banner-sale-info_1258-94016.jpg"
+              alt="Image of smiling confident businesswoman asian lady pointing fingers up showing banner or sale info"
               className="size-7 rounded-md object-contain"
             />
             <span className="font-heading text-xl font-bold">{brand}</span>
