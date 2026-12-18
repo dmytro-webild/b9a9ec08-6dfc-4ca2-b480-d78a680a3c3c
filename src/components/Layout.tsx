@@ -14,34 +14,42 @@ export default function Layout() {
           links={[
             {
               text: "How it works",
-              href: "#how-it-works"
+              href: "/#how-it-works"
             },
             {
               text: "Proof",
-              href: "#proof"
+              href: "/#proof"
+            },
+            {
+              text: "Our Story",
+              href: "/our-story"
             },
             {
               text: "Waitlist",
-              href: "#waitlist"
+              href: "/#waitlist"
             }
           ]}
           menuLinks={[
             {
               text: "How it works",
-              href: "#how-it-works"
+              href: "/#how-it-works"
             },
             {
               text: "Proof",
-              href: "#proof"
+              href: "/#proof"
+            },
+            {
+              text: "Our Story",
+              href: "/our-story"
             },
             {
               text: "Waitlist",
-              href: "#waitlist"
+              href: "/#waitlist"
             }
           ]}
           button={{
             text: "Join the waitlist",
-            href: "#waitlist"
+            href: "/#waitlist"
           }}
         />
       </header>
@@ -52,7 +60,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterFillTitle
           title="easy ed"
-          motto="Learning? Come on man, that's too easy."
+          motto="Learning? Come on man, that's too easy!"
           instagram="@_easyed_"
           copyright="© 2026 Easy Ed"
         />

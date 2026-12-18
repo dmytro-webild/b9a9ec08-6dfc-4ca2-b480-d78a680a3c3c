@@ -14,10 +14,10 @@ type MissionSectionProps = {
 
 const MissionSection = ({
   label = "Our mission",
-  title = "Learning? Come on man, that's too easy.",
+  title = "Learning? Come on man, that's too easy!",
   description = "School shouldn't feel impossible. Easy Ed exists to make learning easy for every student, starting with grades 8 to 12, then all of education. Clear explanations, smart practice and calm before every exam, for every subject and every exam board.",
   buttonText = "Join the waitlist",
-  buttonHref = "#waitlist",
+  buttonHref = "/#waitlist",
   className,
 }: MissionSectionProps) => {
   return (
@@ -37,12 +37,20 @@ const MissionSection = ({
         <p className="type-lead font-medium text-[#14102B]/90 max-w-3xl leading-relaxed mb-8 text-base sm:text-lg lg:text-xl">
           {description}
         </p>
-        <a
-          href={buttonHref}
-          className="bg-[#14102B] text-[#FFD21F] hover:bg-[#14102B]/90 font-bold px-8 py-3.5 rounded-full text-base sm:text-lg inline-flex items-center gap-2 transition-all shadow-xl hover:scale-[1.02]"
-        >
-          {buttonText}
-        </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={buttonHref}
+            className="bg-[#14102B] text-[#FFD21F] hover:bg-[#14102B]/90 font-bold px-8 py-3.5 rounded-full text-base sm:text-lg inline-flex items-center gap-2 transition-all shadow-xl hover:scale-[1.02]"
+          >
+            {buttonText}
+          </a>
+          <a
+            href="/our-story"
+            className="border-2 border-[#14102B] text-[#14102B] hover:bg-[#14102B]/10 font-bold px-8 py-3.5 rounded-full text-base sm:text-lg inline-flex items-center gap-2 transition-all"
+          >
+            Our Story &rarr;
+          </a>
+        </div>
       </div>
     </section>
   );

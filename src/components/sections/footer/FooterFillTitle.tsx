@@ -14,7 +14,7 @@ type FooterFillTitleProps = {
 
 const FooterFillTitle = ({
   title = "easy ed",
-  motto = "Learning? Come on man, that's too easy.",
+  motto = "Learning? Come on man, that's too easy!",
   instagram = "@_easyed_",
   copyright = "© 2026 Easy Ed",
   className,
@@ -25,8 +25,8 @@ const FooterFillTitle = ({
         <div>
           <div className="flex items-center gap-2 mb-3">
             <img
-              src="https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797535705356-31jlucie.png"
-              alt="Calculator Front Side With White Background"
+              src="/easyed-logo.png"
+              alt="Easy Ed logo"
               className="size-8 rounded-lg object-contain"
             />
             <span className="font-heading text-2xl font-bold tracking-tight">{title}</span>

@@ -23,9 +23,9 @@ type HeroProductTurnProps = {
 const HeroProductTurn = ({
   title = "Easy Ed",
   pill = "The official app drop. Coming soon",
-  tagline = "Learning? Come on man, that's too easy.",
+  tagline = "Learning? Come on man, that's too easy!",
   notes = ["Free to join. Grades 8 to 12 first."],
-  primaryButton = { text: "Join the waitlist", href: "#waitlist" },
+  primaryButton = { text: "Join the waitlist", href: "/#waitlist" },
   model = {},
   className,
 }: HeroProductTurnProps) => {
@@ -63,9 +63,14 @@ const HeroProductTurn = ({
             "{tagline}"
           </motion.p>
         )}
-        <motion.a {...rise(0.4)} href={primaryButton.href} className="btn-primary font-bold px-8 py-3.5 text-lg shadow-[0_0_25px_rgba(255,210,31,0.35)] hover:shadow-[0_0_35px_rgba(255,210,31,0.5)] transition-all">
-          {primaryButton.text}
-        </motion.a>
+        <motion.div {...rise(0.4)} className="flex flex-wrap items-center justify-center gap-3">
+          <a href={primaryButton.href} className="btn-primary font-bold px-8 py-3.5 text-lg shadow-[0_0_25px_rgba(255,210,31,0.35)] hover:shadow-[0_0_35px_rgba(255,210,31,0.5)] transition-all">
+            {primaryButton.text}
+          </a>
+          <a href="/our-story" className="btn-secondary font-bold px-7 py-3.5 text-lg shadow-md transition-all">
+            Our Story &rarr;
+          </a>
+        </motion.div>
         <motion.div {...rise(0.5)} className="type-small mt-3.5 font-medium text-foreground/75">
           {notes.map((note) => (
             <p key={note}>{note}</p>

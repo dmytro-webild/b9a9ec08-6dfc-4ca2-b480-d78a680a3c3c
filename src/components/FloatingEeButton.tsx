@@ -7,16 +7,18 @@ export default function FloatingEeButton() {
 
   return (
     <a
-      href="#waitlist"
+      href="/#waitlist"
       aria-label="Official App Drop January 13th 2027 Waitlist"
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-primary text-primary-foreground p-2 pr-5 shadow-[0_8px_30px_rgba(255,210,31,0.45)] border border-primary/80 backdrop-blur-md transition-all duration-300 hover:scale-[1.04] hover:shadow-[0_12px_40px_rgba(255,210,31,0.65)] active:scale-95 group transform-gpu select-none"
+      className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-2xl bg-primary text-primary-foreground p-2 pr-5 shadow-[0_8px_30px_rgba(255,210,31,0.45)] border border-primary/80 backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(255,210,31,0.65)] active:scale-95 group select-none"
     >
-      <div className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-background p-0.5 shadow-inner">
-        <img
-          src="https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797535657172-ltmpzx1n.png"
-          alt="Easy Ed logo"
-          className="size-7 rounded-full object-contain"
-        />
+      <div className="relative size-9 shrink-0">
+        <div className="flex size-9 items-center justify-center rounded-xl bg-background p-1 shadow-inner overflow-hidden">
+          <img
+            src="/easyed-logo.png"
+            alt="Easy Ed logo"
+            className="size-7 rounded-md object-contain"
+          />
+        </div>
         <span className="absolute -top-0.5 -right-0.5 size-3 rounded-full bg-emerald-400 border-2 border-primary animate-pulse" />
       </div>
 
@@ -27,7 +29,7 @@ export default function FloatingEeButton() {
           <span>Jan 13, 2027</span>
         </div>
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="font-mono text-xs font-black tracking-tight text-primary-foreground bg-primary-foreground/10 px-2 py-0.5 rounded-full">
+          <span className="font-mono text-xs font-black tracking-tight text-primary-foreground bg-primary-foreground/15 px-2.5 py-0.5 rounded-full">
             {countdown}
           </span>
           <span className="text-xs font-bold underline underline-offset-2 opacity-90 group-hover:opacity-100">
