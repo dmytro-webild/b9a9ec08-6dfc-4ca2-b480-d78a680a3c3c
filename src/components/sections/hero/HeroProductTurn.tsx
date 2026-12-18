@@ -4,6 +4,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import GrainTitle from "@/components/kit/GrainTitle";
 import { headphoneSlot, headphoneState, type HeadphoneSlot } from "@/components/kit/headphoneStore";
+import { useJan13Countdown } from "@/components/utils/useJan13Countdown";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -30,6 +31,7 @@ const HeroProductTurn = ({
 }: HeroProductTurnProps) => {
   const reduce = useReducedMotion() ?? false;
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const countdown = useJan13Countdown();
   const fit = Math.min(1.45, Math.max(0.75, 11 / Math.max(title.length, 1)));
   const { scrollY } = useScroll();
   const fade = useTransform(scrollY, [20, 160], [1, 0]);
@@ -40,13 +42,15 @@ const HeroProductTurn = ({
     transition: { duration: 0.7, delay, ease: [0.28, 0.11, 0.32, 1] as const },
   });
 
+  const pillText = countdown ? `App Drop: Jan 13, 2027 • ${countdown}` : pill;
+
   return (
     <section aria-label="Introduction" data-scene className={cn("relative h-svh min-h-[38rem] w-full overflow-x-clip pt-16", className)}>
-      {pill && (
-        <motion.div {...rise(0.1)} className="absolute inset-x-0 top-[4.75rem] z-20 flex justify-center lg:top-[5.25rem]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary backdrop-blur-md shadow-sm">
+      {pillText && (
+        <motion.div {...rise(0.1)} className="absolute inset-x-0 top-[5.25rem] z-20 flex justify-center lg:top-[5.75rem]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary backdrop-blur-md shadow-md">
             <span className="size-2 rounded-full bg-primary animate-pulse" />
-            {pill}
+            {pillText}
           </span>
         </motion.div>
       )}

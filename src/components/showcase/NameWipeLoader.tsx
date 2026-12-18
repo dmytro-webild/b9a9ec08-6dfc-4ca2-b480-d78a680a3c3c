@@ -12,14 +12,15 @@ gsap.registerPlugin(CustomEase);
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 export type NameWipeLoaderProps = {
-  name: string;
+  name?: string;
+  subtitle?: string;
   onComplete?: () => void;
   className?: string;
 };
 
 const EASE = CustomEase.create("name-wipe", "0.625, 0.05, 0, 1");
 
-const NameWipeLoader = ({ name, onComplete, className }: NameWipeLoaderProps) => {
+const NameWipeLoader = ({ name = "easy ed", subtitle = "worth the wait", onComplete, className }: NameWipeLoaderProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
   const doneRef = useRef(onComplete);
@@ -38,12 +39,14 @@ const NameWipeLoader = ({ name, onComplete, className }: NameWipeLoaderProps) =>
         return;
       }
       gsap
-        .timeline({ delay: 0.3, defaults: { ease: EASE }, onComplete: finish })
+        .timeline({ delay: 0.2, defaults: { ease: EASE }, onComplete: finish })
         .fromTo("[data-panel]", { yPercent: 100 }, { yPercent: 0, duration: 0.8 }, 0)
-        .fromTo("[data-name]", { yPercent: 110 }, { yPercent: 0, duration: 0.8 }, 0.45)
+        .fromTo("[data-name]", { yPercent: 120 }, { yPercent: 0, duration: 0.8 }, 0.4)
+        .fromTo("[data-sub]", { yPercent: 140, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 }, 0.55)
         .set("[data-cover]", { autoAlpha: 0 })
-        .to("[data-name]", { yPercent: -110, duration: 0.7 }, "+=0.5")
-        .to("[data-panel]", { yPercent: -100, duration: 1 }, "<0.15");
+        .to("[data-sub]", { yPercent: -110, opacity: 0, duration: 0.6 }, "+=0.7")
+        .to("[data-name]", { yPercent: -110, duration: 0.7 }, "<0.1")
+        .to("[data-panel]", { yPercent: -100, duration: 0.9 }, "<0.15");
     },
     { scope: ref },
   );
@@ -51,13 +54,20 @@ const NameWipeLoader = ({ name, onComplete, className }: NameWipeLoaderProps) =>
   if (done) return null;
 
   return (
-    <div ref={ref} role="status" aria-label="Loading" className={cn("fixed inset-0 z-[100] overflow-clip", className)}>
-      <div data-cover className="absolute inset-0 bg-background" />
-      <div data-panel aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-primary px-5 text-primary-foreground">
-        <div className="overflow-hidden">
-          <p data-name className="font-heading pb-[0.12em] text-center text-[clamp(3rem,10vw,10rem)] leading-none tracking-[-0.03em]">
+    <div ref={ref} role="status" aria-label="Loading" className={cn("fixed inset-0 z-[100] overflow-clip pointer-events-none", className)}>
+      <div data-cover className="absolute inset-0 bg-[#14102B]" />
+      <div data-panel aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center bg-[#FFD21F] px-5 text-[#14102B]">
+        <div className="flex flex-col items-center overflow-hidden py-4">
+          <p data-name className="font-heading font-extrabold pb-[0.05em] text-center text-[clamp(3.5rem,13vw,10rem)] leading-none tracking-tight text-[#14102B]">
             {name}
           </p>
+          {subtitle && (
+            <div className="overflow-hidden mt-3 sm:mt-5">
+              <p data-sub className="font-sans font-bold text-white text-lg sm:text-2xl md:text-3xl tracking-[0.25em] uppercase text-center drop-shadow-md">
+                {subtitle}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>
