@@ -18,15 +18,18 @@ type NavbarProductBarProps = {
   className?: string;
 };
 
+const defaultLinks: NavLink[] = [
+  { text: "How it works", href: "/#how-it-works" },
+  { text: "Proof", href: "/#proof" },
+  { text: "Our Story", href: "/our-story" },
+  { text: "Waitlist", href: "/#waitlist" },
+];
+
 const NavbarProductBar = ({
   brand = "easy ed",
-  links = [
-    { text: "How it works", href: "#how-it-works" },
-    { text: "Proof", href: "#proof" },
-    { text: "Waitlist", href: "#waitlist" },
-  ],
+  links = defaultLinks,
   menuLinks = links,
-  button = { text: "Join the waitlist", href: "#waitlist" },
+  button = { text: "Join the waitlist", href: "/#waitlist" },
   className,
 }: NavbarProductBarProps) => {
   const [open, setOpen] = useState(false);
@@ -35,10 +38,10 @@ const NavbarProductBar = ({
     <header className={className}>
       <div className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-background/85 backdrop-blur-[20px] backdrop-saturate-[1.8]">
         <nav aria-label="Main" className="mx-auto flex h-14 w-[min(100%-2.5rem,68rem)] items-center justify-between">
-          <a href="#hero" aria-label={brand} className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-foreground transition-opacity hover:opacity-90">
+          <a href="/" aria-label={brand} className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-foreground transition-opacity hover:opacity-90">
             <img
-              src="https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797535657172-ltmpzx1n.png"
-              alt="Pencil Icon Front Side With White Background"
+              src="/easyed-logo.png"
+              alt="Easy Ed logo"
               className="size-7 rounded-md object-contain"
             />
             <span className="font-heading text-xl font-bold tracking-tight">{brand}</span>
@@ -59,8 +62,8 @@ const NavbarProductBar = ({
         <div className="flex h-14 items-center justify-between px-6 border-b border-border/40">
           <div className="flex items-center gap-2">
             <img
-              src="https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/uploaded-1797535931579-zq20ik11.png"
-              alt="Check Mark Button Front Side With White Background"
+              src="/easyed-logo.png"
+              alt="Easy Ed logo"
               className="size-7 rounded-md object-contain"
             />
             <span className="font-heading text-xl font-bold">{brand}</span>

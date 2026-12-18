@@ -38,7 +38,7 @@ export default function HomePage() {
         <HeroProductTurn
           pill="The official app drop. Coming soon"
           title="Easy Ed"
-          tagline="Learning? Come on man, that's too easy."
+          tagline="Learning? Come on man, that's too easy!"
           primaryButton={{
             text: "Join the waitlist",
             href: "#waitlist"
