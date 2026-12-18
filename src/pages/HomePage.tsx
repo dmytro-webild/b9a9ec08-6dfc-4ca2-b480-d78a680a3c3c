@@ -6,7 +6,7 @@ import FeaturesWornPortrait from "@/components/sections/features/FeaturesWornPor
 import FeaturesSoundRing from "@/components/sections/features/FeaturesSoundRing";
 import FeaturesTallCards from "@/components/sections/features/FeaturesTallCards";
 import PricingProductBuy from "@/components/sections/pricing/PricingProductBuy";
-import LoaderMarkOrbit from "@/components/loaders/LoaderMarkOrbit";
+import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 import HeadphoneStage from "@/components/kit/HeadphoneStage";
 
 const MASCOT_MODEL_URL = "https://storage.googleapis.com/webild/users/user_3Nc2cQQeewc8IqrOdVfPRgvKEnN/models/6fc1d27e-80b5-4f13-b3cc-068eeec4d34a.glb";
@@ -19,10 +19,7 @@ const RENDER_PRACTISE_FLASHCARDS = "https://storage.googleapis.com/webild/users/
 export default function HomePage() {
   return (
     <>
-      <LoaderMarkOrbit
-        logoPath="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"
-        brand="Easy Ed"
-      />
+      <NameWipeLoader name="easy ed" subtitle="worth the wait" />
 
       <HeadphoneStage
         src={MASCOT_MODEL_URL}
