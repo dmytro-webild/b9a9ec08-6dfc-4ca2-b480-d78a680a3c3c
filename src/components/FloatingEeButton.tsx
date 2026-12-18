@@ -9,14 +9,14 @@ export default function FloatingEeButton() {
     <a
       href="/#waitlist"
       aria-label="Official App Drop January 13th 2027 Waitlist"
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-2xl bg-primary text-primary-foreground p-2 pr-5 shadow-[0_8px_30px_rgba(255,210,31,0.45)] border border-primary/80 backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(255,210,31,0.65)] active:scale-95 group select-none"
+      className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-primary text-primary-foreground p-2 pr-5 shadow-[0_8px_30px_rgba(255,210,31,0.45)] border border-primary/80 backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_12px_40px_rgba(255,210,31,0.65)] active:scale-95 group select-none"
     >
       <div className="relative size-9 shrink-0">
-        <div className="flex size-9 items-center justify-center rounded-xl bg-background p-1 shadow-inner overflow-hidden">
+        <div className="flex size-9 items-center justify-center rounded-full bg-background p-1 shadow-inner overflow-hidden border border-primary/40">
           <img
             src="/easyed-logo.png"
             alt="Easy Ed logo"
-            className="size-7 rounded-md object-contain"
+            className="size-7 rounded-full object-contain"
           />
         </div>
         <span className="absolute -top-0.5 -right-0.5 size-3 rounded-full bg-emerald-400 border-2 border-primary animate-pulse" />

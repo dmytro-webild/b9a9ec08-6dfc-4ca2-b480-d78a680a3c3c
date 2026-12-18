@@ -49,6 +49,9 @@ const HeroProductTurn = ({
       {pillText && (
         <motion.div {...rise(0.1)} className="absolute inset-x-0 top-[5.25rem] z-20 flex justify-center lg:top-[5.75rem]">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-card/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary backdrop-blur-md shadow-md">
+            <div className="flex size-5 items-center justify-center rounded-full bg-primary/20 p-0.5 overflow-hidden">
+              <img src="/easyed-logo.png" alt="Easy Ed logo" className="size-4 rounded-full object-contain" />
+            </div>
             <span className="size-2 rounded-full bg-primary animate-pulse" />
             {pillText}
           </span>

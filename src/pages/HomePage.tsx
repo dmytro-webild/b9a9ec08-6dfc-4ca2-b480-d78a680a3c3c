@@ -167,7 +167,12 @@ export default function HomePage() {
       <div id="calm" data-webild-section="FeaturesSoundRing" data-webild-section-id="FeaturesSoundRing-1" data-section="features">
         <FeaturesSoundRing
           tag="Mindset & Calm"
-          title="Exam stress, turned down."
+          typewriterWords={[
+            "saving your time",
+            "saving your money",
+            "saving your education",
+            "saving your future"
+          ]}
           lead="A 2-minute pre-exam calm routine,"
           description="break reminders and wind-down prompts to keep your mind sharp and steady."
           stats={[
